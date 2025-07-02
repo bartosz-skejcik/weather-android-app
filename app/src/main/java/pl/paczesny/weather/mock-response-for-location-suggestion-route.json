@@ -1,0 +1,177 @@
+{
+    "totalResults": 5,
+    "_links": {
+        "self": { "href": "/api/v0/locations" },
+        "page": { "href": "/api/v0/locations{?page}" },
+        "search": { "href": "/api/v0/locations/search{?q}" },
+        "location": [
+            { "href": "/api/v0/locations/2-4826431" },
+            { "href": "/api/v0/locations/2-2319173" },
+            { "href": "/api/v0/locations/2-10515189" },
+            { "href": "/api/v0/locations/2-7459407" },
+            { "href": "/api/v0/locations/2-10546943" }
+        ]
+    },
+    "_embedded": {
+        "location": [
+            {
+                "category": { "id": "CK01", "name": "Populated place" },
+                "id": "2-4826431",
+                "name": "War",
+                "position": { "lat": 37.30122, "lon": -81.69094 },
+                "elevation": 408,
+                "timeZone": "America/New_York",
+                "urlPath": "United States/West Virginia/McDowell/War",
+                "country": { "id": "US", "name": "United States" },
+                "region": { "id": "US/WV", "name": "West Virginia" },
+                "subregion": { "id": "US/WV/047", "name": "McDowell" },
+                "isInOcean": false,
+                "_links": {
+                    "self": { "href": "/api/v0/locations/2-4826431" },
+                    "celestialevents": {
+                        "href": "/api/v0/locations/2-4826431/celestialevents"
+                    },
+                    "forecast": {
+                        "href": "/api/v0/locations/2-4826431/forecast"
+                    },
+                    "cameras": {
+                        "href": "/api/v0/locations/2-4826431/cameras"
+                    },
+                    "currenthour": {
+                        "href": "/api/v0/locations/2-4826431/forecast/currenthour"
+                    },
+                    "mapfeature": {
+                        "href": "/api/v0/locations/2-4826431/mapfeature"
+                    }
+                }
+            },
+            {
+                "category": { "id": "CK01", "name": "Populated place" },
+                "id": "2-2319173",
+                "name": "Waor",
+                "position": { "lat": 7.05572, "lon": 8.72244 },
+                "elevation": 96,
+                "timeZone": "Africa/Lagos",
+                "urlPath": "Nigeria/Benue State/Konshisha/Waor",
+                "country": { "id": "NG", "name": "Nigeria" },
+                "region": { "id": "NG/26", "name": "Benue State" },
+                "subregion": { "id": "NG/26/7010", "name": "Konshisha" },
+                "isInOcean": false,
+                "_links": {
+                    "self": { "href": "/api/v0/locations/2-2319173" },
+                    "celestialevents": {
+                        "href": "/api/v0/locations/2-2319173/celestialevents"
+                    },
+                    "forecast": {
+                        "href": "/api/v0/locations/2-2319173/forecast"
+                    },
+                    "cameras": {
+                        "href": "/api/v0/locations/2-2319173/cameras"
+                    },
+                    "currenthour": {
+                        "href": "/api/v0/locations/2-2319173/forecast/currenthour"
+                    },
+                    "mapfeature": {
+                        "href": "/api/v0/locations/2-2319173/mapfeature"
+                    }
+                }
+            },
+            {
+                "category": { "id": "CK01", "name": "Populated place" },
+                "id": "2-10515189",
+                "name": "Wār",
+                "position": { "lat": 24.62652, "lon": 83.13416 },
+                "elevation": 317,
+                "timeZone": "Asia/Kolkata",
+                "urlPath": "India/Uttar Pradesh/Sonbhadra/Wār",
+                "country": { "id": "IN", "name": "India" },
+                "region": { "id": "IN/36", "name": "Uttar Pradesh" },
+                "subregion": { "id": "IN/36/200", "name": "Sonbhadra" },
+                "isInOcean": false,
+                "_links": {
+                    "self": { "href": "/api/v0/locations/2-10515189" },
+                    "celestialevents": {
+                        "href": "/api/v0/locations/2-10515189/celestialevents"
+                    },
+                    "forecast": {
+                        "href": "/api/v0/locations/2-10515189/forecast"
+                    },
+                    "cameras": {
+                        "href": "/api/v0/locations/2-10515189/cameras"
+                    },
+                    "currenthour": {
+                        "href": "/api/v0/locations/2-10515189/forecast/currenthour"
+                    },
+                    "mapfeature": {
+                        "href": "/api/v0/locations/2-10515189/mapfeature"
+                    }
+                }
+            },
+            {
+                "category": { "id": "CK01", "name": "Populated place" },
+                "id": "2-7459407",
+                "name": "War",
+                "position": { "lat": -8.4843, "lon": 120.3433 },
+                "elevation": 671,
+                "timeZone": "Asia/Makassar",
+                "urlPath": "Indonesia/East Nusa Tenggara/West Manggarai Regency/War",
+                "country": { "id": "ID", "name": "Indonesia" },
+                "region": { "id": "ID/18", "name": "East Nusa Tenggara" },
+                "subregion": {
+                    "id": "ID/18/5315",
+                    "name": "West Manggarai Regency"
+                },
+                "isInOcean": false,
+                "_links": {
+                    "self": { "href": "/api/v0/locations/2-7459407" },
+                    "celestialevents": {
+                        "href": "/api/v0/locations/2-7459407/celestialevents"
+                    },
+                    "forecast": {
+                        "href": "/api/v0/locations/2-7459407/forecast"
+                    },
+                    "cameras": {
+                        "href": "/api/v0/locations/2-7459407/cameras"
+                    },
+                    "currenthour": {
+                        "href": "/api/v0/locations/2-7459407/forecast/currenthour"
+                    },
+                    "mapfeature": {
+                        "href": "/api/v0/locations/2-7459407/mapfeature"
+                    }
+                }
+            },
+            {
+                "category": { "id": "CK01", "name": "Populated place" },
+                "id": "2-10546943",
+                "name": "Wār",
+                "position": { "lat": 25.40328, "lon": 82.90772 },
+                "elevation": 84,
+                "timeZone": "Asia/Kolkata",
+                "urlPath": "India/Uttar Pradesh/Varanasi/Wār",
+                "country": { "id": "IN", "name": "India" },
+                "region": { "id": "IN/36", "name": "Uttar Pradesh" },
+                "subregion": { "id": "IN/36/197", "name": "Varanasi" },
+                "isInOcean": false,
+                "_links": {
+                    "self": { "href": "/api/v0/locations/2-10546943" },
+                    "celestialevents": {
+                        "href": "/api/v0/locations/2-10546943/celestialevents"
+                    },
+                    "forecast": {
+                        "href": "/api/v0/locations/2-10546943/forecast"
+                    },
+                    "cameras": {
+                        "href": "/api/v0/locations/2-10546943/cameras"
+                    },
+                    "currenthour": {
+                        "href": "/api/v0/locations/2-10546943/forecast/currenthour"
+                    },
+                    "mapfeature": {
+                        "href": "/api/v0/locations/2-10546943/mapfeature"
+                    }
+                }
+            }
+        ]
+    }
+}

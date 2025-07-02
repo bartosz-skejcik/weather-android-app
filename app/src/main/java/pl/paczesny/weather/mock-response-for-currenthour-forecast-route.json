@@ -1,0 +1,11 @@
+{
+    "created": "2025-06-30T03:16:35+02:00",
+    "symbolCode": { "next1Hour": "clearsky_night" },
+    "temperature": { "value": 14.7, "feelsLike": 14 },
+    "precipitation": { "value": 0.0 },
+    "wind": { "direction": 298, "speed": 4.0 },
+    "status": { "code": "Ok" },
+    "_links": {
+        "self": { "href": "/api/v0/locations/2-756135/forecast/currenthour" }
+    }
+}
