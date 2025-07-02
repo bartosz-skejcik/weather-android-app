@@ -75,7 +75,6 @@ fun RootLayout(
                             Log.d("RootLayout", "No suggestions found for query: $query")
                         }
                     } else {
-                        // Clear suggestions if the query is empty
                         viewModel.clearSuggestions()
                     }
                     textFieldState.clearText()
@@ -116,7 +115,11 @@ fun RootLayout(
             0 -> WeatherScreen(
                 modifier = Modifier.padding(contentPadding),
                 state = viewModel.state,
-                onRefresh = { viewModel.reloadWeatherInfo() }
+                onRefresh = { viewModel.reloadWeatherInfo() },
+                onUpdateFavoriteCategory = { locationId, category ->
+                    Log.d("RootLayout", "Updating favorite category for location $locationId to $category")
+                    viewModel.updateFavoriteCategory(locationId, category)
+                }
             )
             1 -> FavoriteLocationsScreen(
                 modifier = Modifier.padding(contentPadding),

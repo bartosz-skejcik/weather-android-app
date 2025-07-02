@@ -14,24 +14,30 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import pl.paczesny.weather.domain.location.FavoriteCategory
 import pl.paczesny.weather.presentation.WeatherState
 import pl.paczesny.weather.presentation.ui.components.CurrentWeatherCard
 import pl.paczesny.weather.presentation.ui.components.DailyForecastCard
+import pl.paczesny.weather.presentation.ui.components.FavoriteCategoryFab
 import pl.paczesny.weather.presentation.ui.components.HourlyForecastItem
 import pl.paczesny.weather.presentation.ui.components.WeatherDetailsCard
 import java.text.SimpleDateFormat
 import java.util.*
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun WeatherScreen(
     modifier: Modifier = Modifier,
     state: WeatherState,
-    onRefresh: () -> Unit
+    onRefresh: () -> Unit,
+    onUpdateFavoriteCategory: (String, FavoriteCategory) -> Unit = { _, _ -> }
 ) {
 
     val pulltoRefreshState = rememberPullToRefreshState()
+
+    val currentLocationId = state.location?.id
+    val favoriteLocation = state.favoriteLocations.find { it.location.id == currentLocationId }
+    val isFavorite = favoriteLocation != null
 
     Box(
         modifier = modifier.fillMaxSize()
@@ -157,6 +163,19 @@ fun WeatherScreen(
                     }
                 }
             }
+        }
+
+        // FAB for changing favorite category (only shown if location is favorited)
+        if (isFavorite && favoriteLocation != null) {
+            FavoriteCategoryFab(
+                currentCategory = favoriteLocation.category,
+                onCategorySelected = { category ->
+                    onUpdateFavoriteCategory(currentLocationId!!, category)
+                },
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(16.dp)
+            )
         }
     }
 }

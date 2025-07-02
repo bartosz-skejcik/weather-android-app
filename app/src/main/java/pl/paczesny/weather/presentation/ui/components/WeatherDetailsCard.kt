@@ -1,6 +1,7 @@
 package pl.paczesny.weather.presentation.ui.components
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
@@ -14,11 +15,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import pl.paczesny.weather.domain.weather.HourlyForecastWeatherInfo
 import pl.paczesny.weather.R
+import kotlin.compareTo
 import kotlin.math.roundToInt
 
 @RequiresApi(Build.VERSION_CODES.O)
@@ -142,19 +146,36 @@ private fun WeatherDetailItemCard(
 ) {
 
     val fontColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val fontScale = LocalDensity.current.fontScale
+
+    // Adjust card height based on font scale
+    val cardHeight = when (fontScale) {
+        0.85f -> 64.dp
+        1.0f -> 72.dp
+        1.15f -> 80.dp
+        1.3f -> 88.dp
+        else -> 96.dp // Default height for larger font scales
+    }
+
+    val cardPadding = when {
+        fontScale >= 1.0f -> 16.dp
+        else -> 12.dp // Adjust padding for smaller font scales
+    }
+
+    Log.d("WeatherDetailItemCard", "Font scale: $fontScale, Card height: $cardHeight")
 
     Card(
         modifier = modifier
             .clip(position.toClip())
-            .height(72.dp),
+            .height(cardHeight),
         elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 16.dp, vertical = 16.dp),
+                .padding(cardPadding),
             horizontalArrangement = Arrangement.Start,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             when (icon) {
                 is ImageVector -> {
@@ -180,13 +201,14 @@ private fun WeatherDetailItemCard(
             Column(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.Start
+                horizontalAlignment = Alignment.Start,
             ) {
                 Text(
                     text = label,
                     style = MaterialTheme.typography.bodyMedium,
                     color = fontColor,
-                    fontWeight = FontWeight.Normal
+                    fontWeight = FontWeight.Normal,
+                    overflow = TextOverflow.StartEllipsis
                 )
 
                 Spacer(modifier = Modifier.weight(1f))

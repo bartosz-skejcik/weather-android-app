@@ -7,8 +7,11 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import pl.paczesny.weather.domain.location.DeviceLocationTracker
+import pl.paczesny.weather.domain.location.FavoriteCategory
 import pl.paczesny.weather.domain.location.GeocodingService
 import pl.paczesny.weather.domain.location.Location
 import pl.paczesny.weather.domain.repository.FavoriteLocationRepository
@@ -27,6 +30,8 @@ class WeatherViewModel @Inject constructor(
     var state by mutableStateOf(WeatherState())
         private set
 
+    private var favoriteLocationsJob: Job? = null
+
     init {
         loadFavoriteLocations()
     }
@@ -41,7 +46,7 @@ class WeatherViewModel @Inject constructor(
 
     fun getSuggestions(query: String) {
         viewModelScope.launch {
-            state = state.copy(isLoading = true, error = null, suggestions = emptyList())
+            state = state.copy(error = null, suggestions = emptyList())
 
             when (val result = repository.getLocationSuggestions(query)) {
                 is Resource.Success -> {
@@ -159,8 +164,16 @@ class WeatherViewModel @Inject constructor(
         }
     }
 
-    private fun loadFavoriteLocations() {
+    fun updateFavoriteCategory(locationId: String, category: FavoriteCategory) {
+        Log.d("WeatherViewModel", "updateFavoriteCategory called for locationId: $locationId, category: $category")
         viewModelScope.launch {
+            favoriteLocationRepository.updateFavoriteCategory(locationId, category)
+            Log.d("WeatherViewModel", "Category update completed")
+        }
+    }
+
+    private fun startFavoriteLocationsCollection() {
+        favoriteLocationsJob = viewModelScope.launch {
             favoriteLocationRepository.getFavoriteLocations().collect { result ->
                 when (result) {
                     is Resource.Success -> {
@@ -177,6 +190,10 @@ class WeatherViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    private fun loadFavoriteLocations() {
+        startFavoriteLocationsCollection()
     }
 
     fun loadWeatherForLocation(locationId: String) {

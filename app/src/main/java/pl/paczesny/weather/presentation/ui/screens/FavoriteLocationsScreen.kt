@@ -1,19 +1,26 @@
 package pl.paczesny.weather.presentation.ui.screens
 
+import androidx.compose.foundation.border
 import coil.compose.AsyncImage
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import pl.paczesny.weather.domain.location.FavoriteCategory
 import pl.paczesny.weather.domain.location.FavoriteLocation
 import pl.paczesny.weather.presentation.WeatherState
 import kotlin.math.roundToInt
@@ -24,31 +31,83 @@ fun FavoriteLocationsScreen(
     state: WeatherState,
     onLocationClick: (String) -> Unit,
 ) {
-    if (state.favoriteLocations.isEmpty()) {
-        Box(
-            modifier = modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "No favorite locations added yet",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+    var selectedCategory by remember { mutableStateOf<FavoriteCategory?>(null) }
+
+    // Filter locations based on selected category
+    val filteredLocations = if (selectedCategory != null) {
+        state.favoriteLocations.filter { it.category == selectedCategory }
     } else {
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            modifier = modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(state.favoriteLocations) { favoriteLocation ->
-                FavoriteLocationCard(
-                    favoriteLocation = favoriteLocation,
-                    onLocationClick = onLocationClick
+        state.favoriteLocations
+    }
+
+    Column(
+        modifier = modifier.fillMaxSize()
+    ) {
+        // Filter chips
+        if (state.favoriteLocations.isNotEmpty()) {
+            LazyRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                // "All" chip
+                item {
+                    FilterChip(
+                        onClick = { selectedCategory = null },
+                        label = { Text("All") },
+                        selected = selectedCategory == null
+                    )
+                }
+
+                // Category chips (only show categories that have locations)
+                val availableCategories = state.favoriteLocations
+                    .map { it.category }
+                    .distinct()
+                    .sortedBy { it.ordinal }
+
+                items(availableCategories) { category ->
+                    FilterChip(
+                        onClick = { selectedCategory = category },
+                        label = { Text(category.displayName) },
+                        selected = selectedCategory == category
+                    )
+                }
+            }
+        }
+
+        // Content
+        if (filteredLocations.isEmpty()) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = if (state.favoriteLocations.isEmpty()) {
+                        "No favorite locations added yet"
+                    } else {
+                        "No locations found for ${selectedCategory?.displayName ?: "this category"}"
+                    },
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
                 )
+            }
+        } else {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(filteredLocations) { favoriteLocation ->
+                    FavoriteLocationCard(
+                        favoriteLocation = favoriteLocation,
+                        onLocationClick = onLocationClick
+                    )
+                }
             }
         }
     }
@@ -58,15 +117,16 @@ fun FavoriteLocationsScreen(
 @Composable
 private fun FavoriteLocationCard(
     favoriteLocation: FavoriteLocation,
-    onLocationClick: (String) -> Unit
+    onLocationClick: (String) -> Unit,
 ) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .height(152.dp)
             .clip(MaterialTheme.shapes.large),
+//            .border(2.dp, getCategoryCardColor(favoriteLocation.category), MaterialTheme.shapes.large),
         onClick = { onLocationClick(favoriteLocation.location.id) },
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
     ) {
         Column(
             modifier = Modifier
@@ -76,13 +136,23 @@ private fun FavoriteLocationCard(
         ) {
             // Location name and country
             Column {
-                Text(
-                    text = favoriteLocation.location.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Medium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Icon(
+                        imageVector = Icons.Default.LocationOn,
+                        contentDescription = "Location Icon",
+                        modifier = Modifier
+                            .size(27.dp)
+                            .padding(end = 2.dp),
+                        tint = getCategoryCardColor(favoriteLocation.category)
+                    )
+                    Text(
+                        text = favoriteLocation.location.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
                 Text(
                     text = "${favoriteLocation.location.region}, ${favoriteLocation.location.country}",
                     style = MaterialTheme.typography.bodySmall,
@@ -126,5 +196,15 @@ private fun FavoriteLocationCard(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun getCategoryCardColor(category: FavoriteCategory): Color {
+    return when (category) {
+        FavoriteCategory.DEFAULT -> MaterialTheme.colorScheme.surface
+        FavoriteCategory.HOME -> MaterialTheme.colorScheme.primary
+        FavoriteCategory.FAMILY -> MaterialTheme.colorScheme.secondary
+        FavoriteCategory.VACATION -> MaterialTheme.colorScheme.tertiary
     }
 }
