@@ -202,7 +202,7 @@ private fun FavoriteLocationCard(
 @Composable
 private fun getCategoryCardColor(category: FavoriteCategory): Color {
     return when (category) {
-        FavoriteCategory.DEFAULT -> MaterialTheme.colorScheme.surface
+        FavoriteCategory.DEFAULT -> MaterialTheme.colorScheme.onSurface
         FavoriteCategory.HOME -> MaterialTheme.colorScheme.primary
         FavoriteCategory.FAMILY -> MaterialTheme.colorScheme.secondary
         FavoriteCategory.VACATION -> MaterialTheme.colorScheme.tertiary

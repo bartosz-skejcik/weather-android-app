@@ -213,15 +213,54 @@ fun pl.paczesny.weather.data.dto.forecast.SymbolCode.toReadableDescription(): pl
 
 fun SymbolCodeToReadableDescription(symbolCode: String): String {
     return when (symbolCode) {
-        "clearsky_night" -> "Clear"
-        "clearsky_day" -> "Clear"
-        "fair_day" -> "Fair weather"
-        "partlycloudy_day" -> "Partly cloudy"
-        "partlycloudy_night" -> "Partly cloudy"
-        "lightrainshowers_day" -> "Light rain showers"
-        "lightrainshowers_night" -> "Light rain showers"
-        "lightrain" -> "Light rain"
+        "clearsky_day", "clearsky_night", "clearsky_polartwilight" -> "Clear sky"
+        "fair_day", "fair_night", "fair_polartwilight" -> "Fair weather"
+        "partlycloudy_day", "partlycloudy_night", "partlycloudy_polartwilight" -> "Partly cloudy"
         "cloudy" -> "Cloudy"
-        else -> symbolCode.split("_").joinToString(" ") { it.replaceFirstChar { char -> char.uppercase() } }
+        "fog" -> "Fog"
+
+        "lightrain" -> "Light rain"
+        "heavyrain" -> "Heavy rain"
+        "rain" -> "Rain"
+        "lightrainandthunder" -> "Light rain and thunder"
+        "rainandthunder" -> "Rain and thunder"
+        "heavyrainandthunder" -> "Heavy rain and thunder"
+
+        "lightrainshowers_day", "lightrainshowers_night", "lightrainshowers_polartwilight" -> "Light rain showers"
+        "heavyrainshowers_day", "heavyrainshowers_night", "heavyrainshowers_polartwilight" -> "Heavy rain showers"
+        "rainshowers_day", "rainshowers_night", "rainshowers_polartwilight" -> "Rain showers"
+        "rainshowersandthunder_day", "rainshowersandthunder_night", "rainshowersandthunder_polartwilight" -> "Rain showers and thunder"
+        "heavyrainshowersandthunder_day", "heavyrainshowersandthunder_night", "heavyrainshowersandthunder_polartwilight" -> "Heavy rain showers and thunder"
+        "lightrainshowersandthunder_day", "lightrainshowersandthunder_night", "lightrainshowersandthunder_polartwilight" -> "Light rain showers and thunder"
+
+        "lightsnow" -> "Light snow"
+        "snow" -> "Snow"
+        "heavysnow" -> "Heavy snow"
+        "lightsnowandthunder" -> "Light snow and thunder"
+        "snowandthunder" -> "Snow and thunder"
+        "heavysnowandthunder" -> "Heavy snow and thunder"
+
+        "lightsnowshowers_day", "lightsnowshowers_night", "lightsnowshowers_polartwilight" -> "Light snow showers"
+        "snowshowers_day", "snowshowers_night", "snowshowers_polartwilight" -> "Snow showers"
+        "heavysnowshowers_day", "heavysnowshowers_night", "heavysnowshowers_polartwilight" -> "Heavy snow showers"
+        "snowshowersandthunder_day", "snowshowersandthunder_night", "snowshowersandthunder_polartwilight" -> "Snow showers and thunder"
+        "lightssnowshowersandthunder_day", "lightssnowshowersandthunder_night", "lightssnowshowersandthunder_polartwilight" -> "Light snow showers and thunder"
+        "heavysnowshowersandthunder_day", "heavysnowshowersandthunder_night", "heavysnowshowersandthunder_polartwilight" -> "Heavy snow showers and thunder"
+
+        "lightsleet" -> "Light sleet"
+        "sleet" -> "Sleet"
+        "heavysleet" -> "Heavy sleet"
+        "lightsleetandthunder" -> "Light sleet and thunder"
+        "sleetandthunder" -> "Sleet and thunder"
+        "heavysleetandthunder" -> "Heavy sleet and thunder"
+
+        "lightsleetshowers_day", "lightsleetshowers_night", "lightsleetshowers_polartwilight" -> "Light sleet showers"
+        "sleetshowers_day", "sleetshowers_night", "sleetshowers_polartwilight" -> "Sleet showers"
+        "heavysleetshowers_day", "heavysleetshowers_night", "heavysleetshowers_polartwilight" -> "Heavy sleet showers"
+        "sleetshowersandthunder_day", "sleetshowersandthunder_night", "sleetshowersandthunder_polartwilight" -> "Sleet showers and thunder"
+        "lightssleetshowersandthunder_day", "lightssleetshowersandthunder_night", "lightssleetshowersandthunder_polartwilight" -> "Light sleet showers and thunder"
+        "heavysleetshowersandthunder_day", "heavysleetshowersandthunder_night", "heavysleetshowersandthunder_polartwilight" -> "Heavy sleet showers and thunder"
+
+        else -> symbolCode.split("_").joinToString(" ") { it.replaceFirstChar { char -> char.uppercaseChar() } }
     }
 }
