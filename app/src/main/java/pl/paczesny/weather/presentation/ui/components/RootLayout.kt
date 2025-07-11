@@ -27,7 +27,6 @@ import pl.paczesny.weather.presentation.ui.screens.SettingsScreen
 import pl.paczesny.weather.presentation.ui.screens.WeatherScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
-@RequiresApi(Build.VERSION_CODES.S)
 @Composable
 fun RootLayout(
     viewModel: WeatherViewModel

@@ -1,4 +1,4 @@
-package pl.paczesny.weather.domain.language.use_case
+package pl.paczesny.weather.domain.language.usecases
 
 import kotlinx.coroutines.flow.Flow
 import pl.paczesny.weather.domain.language.Language

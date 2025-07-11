@@ -1,12 +1,18 @@
 package pl.paczesny.weather.presentation.ui.components
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Search
@@ -15,16 +21,19 @@ import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import pl.paczesny.weather.domain.location.FavoriteLocation
-import pl.paczesny.weather.domain.location.Location
 import pl.paczesny.weather.domain.location.LocationSuggestion
 
-@RequiresApi(Build.VERSION_CODES.S)
-@OptIn(ExperimentalMaterial3Api::class)
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun LocationSearchBar(
     favoriteLocations: List<FavoriteLocation> = emptyList(),
@@ -75,14 +84,23 @@ fun LocationSearchBar(
                     if (currentLocationName.isNullOrEmpty()) "Search for a location..." else currentLocationName,
                 ) },
                 leadingIcon = {
-                    if (searchBarState.currentValue == SearchBarValue.Expanded) {
-                        IconButton(
-                            onClick = { scope.launch { searchBarState.animateToCollapsed() } }
-                        ) {
-                            Icon(Icons.AutoMirrored.Default.ArrowBack, contentDescription = "Back")
+                    IconButton(
+                        onClick = {
+                            if (searchBarState.currentValue == SearchBarValue.Expanded) {
+                                scope.launch {
+                                    textFieldState.clearText()
+                                    searchBarState.animateToCollapsed()
+                                }
+                            }
                         }
-                    } else {
-                        Icon(Icons.Default.Search, contentDescription = null)
+                    ) {
+                        Crossfade(targetState = searchBarState.currentValue == SearchBarValue.Expanded) { isExpanded ->
+                            if (isExpanded) {
+                                Icon(Icons.AutoMirrored.Default.ArrowBack, contentDescription = "Back")
+                            } else {
+                                Icon(Icons.Default.Search, contentDescription = null)
+                            }
+                        }
                     }
                 },
                 trailingIcon = {
@@ -111,11 +129,23 @@ fun LocationSearchBar(
         state = searchBarState,
         inputField = inputField,
     )
-    ExpandedDockedSearchBar(state = searchBarState, inputField = inputField) {
+    ExpandedFullScreenSearchBar(state = searchBarState, inputField = inputField) {
         LazyColumn {
             items(suggestions.size) { idx ->
                 val suggestion = suggestions[idx]
                 ListItem(
+                    leadingContent = {
+                        AsyncImage(
+                            model = "https://flagsapi.com/${suggestion.countryId}/flat/64.png",
+                            contentDescription = null,
+                            // make the image a circle
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(CircleShape)
+                                .graphicsLayer(scaleX = 1.6f, scaleY = 1.6f),
+                            contentScale = ContentScale.FillBounds
+                        )
+                    },
                     headlineContent = { Text(text = suggestion.name) },
                     supportingContent = { Text(text = "${suggestion.country}, ${suggestion.region}") },
                     modifier = Modifier
@@ -125,7 +155,7 @@ fun LocationSearchBar(
                         .fillMaxWidth()
                         .padding(vertical = 0.5.dp),
                     colors = ListItemDefaults.colors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                     )
                 )
             }

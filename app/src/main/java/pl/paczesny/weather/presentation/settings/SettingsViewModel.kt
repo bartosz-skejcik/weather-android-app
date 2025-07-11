@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import pl.paczesny.weather.domain.language.Language
-import pl.paczesny.weather.domain.language.use_case.LanguageUseCases
+import pl.paczesny.weather.domain.language.usecases.LanguageUseCases
 import javax.inject.Inject
 
 @HiltViewModel

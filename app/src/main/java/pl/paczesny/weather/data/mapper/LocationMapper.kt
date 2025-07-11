@@ -10,6 +10,7 @@ fun SuggestionData.toLocationSuggestion(): List<LocationSuggestion> {
             id = location.id,
             name = location.name,
             country = location.country.name,
+            countryId = location.country.id,
             timeZone = location.timeZone,
             region = if (location.region == null) "Unknown" else location.region.name,
             subRegion = if (location.subregion == null) "Unknown" else location.subregion.name,

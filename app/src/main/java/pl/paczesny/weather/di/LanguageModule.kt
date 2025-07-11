@@ -7,9 +7,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import pl.paczesny.weather.data.language.LanguageRepositoryImpl
 import pl.paczesny.weather.domain.language.LanguageRepository
-import pl.paczesny.weather.domain.language.use_case.GetLanguageUseCase
-import pl.paczesny.weather.domain.language.use_case.LanguageUseCases
-import pl.paczesny.weather.domain.language.use_case.SetLanguageUseCase
+import pl.paczesny.weather.domain.language.usecases.GetLanguageUseCase
+import pl.paczesny.weather.domain.language.usecases.LanguageUseCases
+import pl.paczesny.weather.domain.language.usecases.SetLanguageUseCase
 import javax.inject.Singleton
 
 @Module

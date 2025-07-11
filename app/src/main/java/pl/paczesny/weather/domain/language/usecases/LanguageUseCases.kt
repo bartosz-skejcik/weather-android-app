@@ -1,4 +1,4 @@
-package pl.paczesny.weather.domain.language.use_case
+package pl.paczesny.weather.domain.language.usecases
 
 data class LanguageUseCases(
     val setLanguage: SetLanguageUseCase,
