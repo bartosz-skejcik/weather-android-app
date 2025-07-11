@@ -48,7 +48,9 @@ fun LocationSearchBar(
     onSearch: (String) -> Unit,
     onTextChange: (String) -> Unit,
     addToFavorites: () -> Unit,
-    removeFromFavorites: (String) -> Unit
+    removeFromFavorites: (String) -> Unit,
+    isAddLocationMode: Boolean = false,
+    onBackClick: (() -> Unit)? = null
 ) {
     // Debounced text change detection
     LaunchedEffect(textFieldState.text) {
@@ -65,6 +67,16 @@ fun LocationSearchBar(
         } else if (currentText.isEmpty()) {
             // Clear suggestions when text is empty
             onTextChange("")
+        }
+    }
+
+    // Auto-expand search bar when in add location mode, collapse when exiting
+    LaunchedEffect(isAddLocationMode) {
+        if (isAddLocationMode) {
+            searchBarState.animateToExpanded()
+        } else {
+            // Collapse search bar when exiting add location mode
+            searchBarState.animateToCollapsed()
         }
     }
 
@@ -89,7 +101,11 @@ fun LocationSearchBar(
                             if (searchBarState.currentValue == SearchBarValue.Expanded) {
                                 scope.launch {
                                     textFieldState.clearText()
-                                    searchBarState.animateToCollapsed()
+                                    if (isAddLocationMode && onBackClick != null) {
+                                        onBackClick()
+                                    } else {
+                                        searchBarState.animateToCollapsed()
+                                    }
                                 }
                             }
                         }
@@ -104,20 +120,22 @@ fun LocationSearchBar(
                     }
                 },
                 trailingIcon = {
-                    IconButton(
-                        onClick = {
-                            val isFavorite = favoriteLocations.any { it.location.id == locationId }
-                            if (isFavorite) {
-                                removeFromFavorites(locationId)
-                            } else {
-                                addToFavorites()
+                    if (!isAddLocationMode) {
+                        IconButton(
+                            onClick = {
+                                val isFavorite = favoriteLocations.any { it.location.id == locationId }
+                                if (isFavorite) {
+                                    removeFromFavorites(locationId)
+                                } else {
+                                    addToFavorites()
+                                }
                             }
-                        }
-                    ) {
-                        if (favoriteLocations.any { it.location.id == locationId }) {
-                            Icon(Icons.Filled.Star, contentDescription = "Remove from Favorites", tint = MaterialTheme.colorScheme.primary)
-                        } else {
-                            Icon(Icons.Outlined.StarBorder, contentDescription = "Add to Favorites")
+                        ) {
+                            if (favoriteLocations.any { it.location.id == locationId }) {
+                                Icon(Icons.Filled.Star, contentDescription = "Remove from Favorites", tint = MaterialTheme.colorScheme.primary)
+                            } else {
+                                Icon(Icons.Outlined.StarBorder, contentDescription = "Add to Favorites")
+                            }
                         }
                     }
                 },

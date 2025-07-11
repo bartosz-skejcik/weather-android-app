@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -31,6 +32,7 @@ fun FavoriteLocationsScreen(
     modifier: Modifier = Modifier,
     state: WeatherState,
     onLocationClick: (String) -> Unit,
+    onAddLocationClick: () -> Unit = {},
 ) {
     var selectedCategory by remember { mutableStateOf<FavoriteCategory?>(null) }
 
@@ -41,76 +43,95 @@ fun FavoriteLocationsScreen(
         state.favoriteLocations
     }
 
-    Column(
-        modifier = modifier.fillMaxSize()
-    ) {
-        // Filter chips
-        if (state.favoriteLocations.isNotEmpty()) {
-            LazyRow(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                // "All" chip
-                item {
-                    FilterChip(
-                        onClick = { selectedCategory = null },
-                        label = { Text(stringResource(R.string.category_all)) },
-                        selected = selectedCategory == null
+    Box(modifier = modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier.fillMaxSize()
+        ) {
+            // Filter chips
+            if (state.favoriteLocations.isNotEmpty()) {
+                LazyRow(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    // "All" chip
+                    item {
+                        FilterChip(
+                            onClick = { selectedCategory = null },
+                            label = { Text(stringResource(R.string.category_all)) },
+                            selected = selectedCategory == null
+                        )
+                    }
+
+                    // Category chips (only show categories that have locations)
+                    val availableCategories = state.favoriteLocations
+                        .map { it.category }
+                        .distinct()
+                        .sortedBy { it.ordinal }
+
+                    items(availableCategories) { category ->
+                        FilterChip(
+                            onClick = { selectedCategory = category },
+                            label = { Text(stringResource(category.displayNameRes)) },
+                            selected = selectedCategory == category
+                        )
+                    }
+                }
+            }
+
+            // Content
+            if (filteredLocations.isEmpty()) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (state.favoriteLocations.isEmpty()) {
+                            "No favorite locations added yet"
+                        } else {
+                            "No locations found for ${selectedCategory?.let { stringResource(it.displayNameRes) }}"
+                        },
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
                     )
                 }
-
-                // Category chips (only show categories that have locations)
-                val availableCategories = state.favoriteLocations
-                    .map { it.category }
-                    .distinct()
-                    .sortedBy { it.ordinal }
-
-                items(availableCategories) { category ->
-                    FilterChip(
-                        onClick = { selectedCategory = category },
-                        label = { Text(stringResource(category.displayNameRes)) },
-                        selected = selectedCategory == category
-                    )
+            } else {
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(filteredLocations) { favoriteLocation ->
+                        FavoriteLocationCard(
+                            favoriteLocation = favoriteLocation,
+                            onLocationClick = onLocationClick
+                        )
+                    }
                 }
             }
         }
 
-        // Content
-        if (filteredLocations.isEmpty()) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = if (state.favoriteLocations.isEmpty()) {
-                        "No favorite locations added yet"
-                    } else {
-                        "No locations found for ${selectedCategory?.let { stringResource(it.displayNameRes) }}"
-                    },
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
+        // FAB positioned at bottom right
+        ExtendedFloatingActionButton(
+            onClick = onAddLocationClick,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(16.dp),
+            icon = {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = stringResource(R.string.fab_add_location)
                 )
+            },
+            text = {
+                Text(stringResource(R.string.fab_add_location))
             }
-        } else {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                items(filteredLocations) { favoriteLocation ->
-                    FavoriteLocationCard(
-                        favoriteLocation = favoriteLocation,
-                        onLocationClick = onLocationClick
-                    )
-                }
-            }
-        }
+        )
     }
 }
 

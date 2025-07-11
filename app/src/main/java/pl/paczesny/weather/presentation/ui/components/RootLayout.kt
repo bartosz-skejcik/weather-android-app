@@ -1,8 +1,6 @@
 package pl.paczesny.weather.presentation.ui.components
 
-import android.os.Build
 import android.util.Log
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -14,6 +12,7 @@ import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -33,6 +32,7 @@ fun RootLayout(
 ) {
 
     var selectedItemIndex by rememberSaveable { mutableIntStateOf(0) }
+    var isAddLocationMode by rememberSaveable { mutableStateOf(false) }
     val textFieldState = rememberTextFieldState()
     val searchBarState = rememberSearchBarState()
     val scope = rememberCoroutineScope()
@@ -55,8 +55,14 @@ fun RootLayout(
                 suggestions = suggestions,
                 onSuggestionClick = { suggestion ->
                     Log.d("RootLayout", "onSuggestionClick called with: $suggestion")
-                    viewModel.updateLocation(suggestion.toLocation())
-                    viewModel.reloadWeatherInfo(suggestion.id)
+                    if (isAddLocationMode) {
+                        // Add to favorites when in add location mode
+                        viewModel.addToFavorites(suggestion.toLocation())
+                    } else {
+                        // Normal behavior for weather screen
+                        viewModel.updateLocation(suggestion.toLocation())
+                        viewModel.reloadWeatherInfo(suggestion.id)
+                    }
 
                     textFieldState.clearText()
                     scope.launch {
@@ -69,8 +75,12 @@ fun RootLayout(
                         val firstSuggestion = suggestions.firstOrNull { it.name.contains(query, ignoreCase = true) }
                         if (firstSuggestion != null) {
                             Log.d("RootLayout", "First suggestion found: $firstSuggestion")
-                            viewModel.updateLocation(firstSuggestion.toLocation())
-                            viewModel.reloadWeatherInfo(firstSuggestion.id)
+                            if (isAddLocationMode) {
+                                viewModel.addToFavorites(firstSuggestion.toLocation())
+                            } else {
+                                viewModel.updateLocation(firstSuggestion.toLocation())
+                                viewModel.reloadWeatherInfo(firstSuggestion.id)
+                            }
                         } else {
                             Log.d("RootLayout", "No suggestions found for query: $query")
                         }
@@ -98,6 +108,19 @@ fun RootLayout(
                 removeFromFavorites = { locationId ->
                     Log.d("RootLayout", "Removing location from favorites: $locationId")
                     viewModel.removeFromFavorites(locationId)
+                },
+                isAddLocationMode = isAddLocationMode,
+                onAddLocationModeChange = { addMode ->
+                    isAddLocationMode = addMode
+                    if (!addMode) {
+                        // Clear suggestions and text when exiting add mode
+                        textFieldState.clearText()
+                        viewModel.clearSuggestions()
+                        // Explicitly collapse the search bar when exiting add location mode
+                        scope.launch {
+                            searchBarState.animateToCollapsed()
+                        }
+                    }
                 }
             )
         },
@@ -107,6 +130,16 @@ fun RootLayout(
                 selectedItemIndex = selectedItemIndex,
                 onItemSelected = { index ->
                     selectedItemIndex = index
+                    // Exit add location mode when changing tabs
+                    if (isAddLocationMode) {
+                        isAddLocationMode = false
+                        textFieldState.clearText()
+                        viewModel.clearSuggestions()
+                        // Explicitly collapse the search bar when changing tabs
+                        scope.launch {
+                            searchBarState.animateToCollapsed()
+                        }
+                    }
                 }
             )
         }
@@ -128,6 +161,10 @@ fun RootLayout(
                     // Navigate to home screen and load weather for selected location
                     selectedItemIndex = 0
                     viewModel.loadWeatherForLocation(locationId)
+                },
+                onAddLocationClick = {
+                    Log.d("RootLayout", "Add location FAB clicked")
+                    isAddLocationMode = true
                 }
             )
             2 -> SettingsScreen(

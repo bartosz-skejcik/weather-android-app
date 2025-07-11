@@ -72,5 +72,7 @@
     <string name="table_temp">Temp</string>
     <string name="table_rain">Rain</string>
     <string name="table_wind">Wind</string>
+    <string name="search_add_favorite_location">Search for a location to add...</string>
+    <string name="fab_add_location">Add location</string>
 
 </resources>

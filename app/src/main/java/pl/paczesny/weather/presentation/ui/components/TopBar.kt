@@ -51,25 +51,42 @@ fun TopBar(
     onSearch: (String) -> Unit,
     onTextChange: (String) -> Unit,
     addToFavorites: () -> Unit,
-    removeFromFavorites: (String) -> Unit
+    removeFromFavorites: (String) -> Unit,
+    isAddLocationMode: Boolean = false,
+    onAddLocationModeChange: (Boolean) -> Unit = {}
 ) {
     val ScrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
 
-    if (currentScreenIndex == 0) {
+    // Show search bar when in add location mode or on the main weather screen
+    if (currentScreenIndex == 0 || isAddLocationMode) {
         LocationSearchBar(
             favoriteLocations = state.favoriteLocations,
             locationId = state.location?.id ?: "",
-            currentLocationName = if (state.location != null) "${state.location.name}, ${state.location.country}" else "Weather",
+            currentLocationName = if (isAddLocationMode)
+                stringResource(R.string.search_add_favorite_location)
+            else if (state.location != null)
+                "${state.location.name}, ${state.location.country}"
+            else
+                "Weather",
             textFieldState = textFieldState,
             searchBarState = searchBarState,
             scope = scope,
             scrollBehavior = scrollBehavior,
             suggestions = suggestions,
-            onSuggestionClick = onSuggestionClick,
+            onSuggestionClick = { suggestion ->
+                onSuggestionClick(suggestion)
+                if (isAddLocationMode) {
+                    onAddLocationModeChange(false)
+                }
+            },
             onSearch = onSearch,
             onTextChange = onTextChange,
             addToFavorites = addToFavorites,
-            removeFromFavorites = removeFromFavorites
+            removeFromFavorites = removeFromFavorites,
+            isAddLocationMode = isAddLocationMode,
+            onBackClick = if (isAddLocationMode) {
+                { onAddLocationModeChange(false) }
+            } else null
         )
     } else {
         CenterAlignedTopAppBar(
@@ -83,7 +100,7 @@ fun TopBar(
             scrollBehavior = ScrollBehavior,
             actions = {
                 if (currentScreenIndex == 0) {
-                    IconButton(onClick = {  }) {
+                    IconButton(onClick = { }) {
                         Icon(Icons.Default.Search, contentDescription = "Search")
                     }
                 }

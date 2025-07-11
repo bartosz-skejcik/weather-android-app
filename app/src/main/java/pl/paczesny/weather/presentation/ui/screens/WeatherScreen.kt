@@ -174,7 +174,6 @@ fun WeatherScreen(
                 },
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(16.dp)
             )
         }
     }

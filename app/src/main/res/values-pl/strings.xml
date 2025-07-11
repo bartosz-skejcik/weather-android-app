@@ -73,5 +73,7 @@
     <string name="table_temp">Temp.</string>
     <string name="table_rain">Deszcz</string>
     <string name="table_wind">Wiatr</string>
+    <string name="search_add_favorite_location">Wyszukaj ulubioną lokalizacje do dodania...</string>
+    <string name="fab_add_location">Dodaj miasto</string>
 
 </resources>
