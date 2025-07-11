@@ -6,7 +6,7 @@ data class HourlyForecastWeatherInfo(
     val dateTime: LocalDateTime,
     val temperature: Double,
     val feelsLikeTemperature: Double,
-    val weatherDescription: String,
+    val weatherDescription: Int,
     val symbolCode: String, // Raw symbol code from API
     val windSpeed: Double,
     val windDirection: Double,

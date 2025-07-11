@@ -1,5 +1,6 @@
 package pl.paczesny.weather.presentation.ui.components
 
+import pl.paczesny.weather.R
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.*
@@ -10,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -49,14 +51,14 @@ fun HourlyForecastTable(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Time",
+                    text = stringResource(R.string.table_time),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.width(50.dp)
                 )
                 Text(
-                    text = "Weather",
+                    text = stringResource(R.string.table_weather),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -64,7 +66,7 @@ fun HourlyForecastTable(
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "Temp",
+                    text = stringResource(R.string.table_temp),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -72,7 +74,7 @@ fun HourlyForecastTable(
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "Rain",
+                    text = stringResource(R.string.table_rain),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -80,7 +82,7 @@ fun HourlyForecastTable(
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "Wind",
+                    text = stringResource(R.string.table_wind),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -136,7 +138,7 @@ private fun HourlyForecastTableRow(
         ) {
             AsyncImage(
                 model = "https://github.com/metno/weathericons/blob/main/weather/png/${hourlyInfo.symbolCode}.png?raw=true",
-                contentDescription = hourlyInfo.weatherDescription,
+                contentDescription = stringResource(hourlyInfo.weatherDescription),
                 modifier = Modifier.size(32.dp),
                 contentScale = ContentScale.Fit
             )

@@ -17,6 +17,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -45,7 +46,7 @@ fun WeatherDetailsCard(
             // Wind Speed Card
             WeatherDetailItemCard(
                 icon = Icons.Default.Air,
-                label = "Wind Speed",
+                label = stringResource(R.string.wind_speed),
                 value = "${weatherInfo.windSpeed.roundToInt()} km/h",
                 modifier = Modifier.weight(1f),
                 position = Position.TOP_LEFT
@@ -54,7 +55,7 @@ fun WeatherDetailsCard(
             // Wind Direction Card
             WeatherDetailItemCard(
                 icon = Icons.Default.Explore,
-                label = "Wind Direction",
+                label = stringResource(R.string.wind_direction),
                 value = "${weatherInfo.windDirection}°",
                 modifier = Modifier.weight(1f),
                 position = Position.TOP_RIGHT
@@ -69,7 +70,7 @@ fun WeatherDetailsCard(
             // Feels Like Card
             WeatherDetailItemCard(
                 icon = Icons.Default.Thermostat,
-                label = "Feels Like",
+                label = stringResource(R.string.feels_like),
                 value = "${weatherInfo.feelsLikeTemperature.roundToInt()}°C",
                 modifier = Modifier.weight(1f),
                 position = Position.MIDDLE_LEFT
@@ -78,7 +79,7 @@ fun WeatherDetailsCard(
             // Precipitation Card
             WeatherDetailItemCard(
                 icon = Icons.Default.WaterDrop,
-                label = "Precipitation",
+                label = stringResource(R.string.precipitation),
                 value = if (weatherInfo.precipitationAmount > 0) "${weatherInfo.precipitationAmount} mm" else "0 mm",
                 modifier = Modifier.weight(1f),
                 position = Position.MIDDLE_RIGHT
@@ -93,7 +94,7 @@ fun WeatherDetailsCard(
             // Sunrise Card
             WeatherDetailItemCard(
                 icon = Icons.Outlined.NightsStay,
-                label = "Sunrise",
+                label = stringResource(R.string.sunrise),
                 value = "${celestialEvents.sunrise.dateTime.hour.toString().padStart(2, '0')}:${celestialEvents.sunrise.dateTime.minute.toString().padStart(2, '0')}",
                 modifier = Modifier.weight(1f),
                 position = Position.BOTTOM_LEFT,
@@ -103,7 +104,7 @@ fun WeatherDetailsCard(
             // Sunset Card
             WeatherDetailItemCard(
                 icon =  painterResource(R.drawable.routine_24),
-                label = "Sunset",
+                label = stringResource(R.string.sunset),
                 value = "${celestialEvents.sunset.dateTime.hour.toString().padStart(2, '0')}:${celestialEvents.sunset.dateTime.minute.toString().padStart(2, '0')}",
                 modifier = Modifier.weight(1f),
                 position = Position.BOTTOM_RIGHT,

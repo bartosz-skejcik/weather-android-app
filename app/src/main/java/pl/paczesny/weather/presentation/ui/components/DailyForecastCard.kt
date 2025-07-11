@@ -1,5 +1,6 @@
 package pl.paczesny.weather.presentation.ui.components
 
+import pl.paczesny.weather.R
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.animateContentSize
@@ -19,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import pl.paczesny.weather.domain.weather.DailyWeatherInfo
@@ -68,18 +70,18 @@ fun DailyForecastCard(
 
                     Text(
                         text = if (isToday) {
-                            "Today"
+                            stringResource(R.string.today)
                         } else if (isTomorrow) {
-                            "Tomorrow"
+                            stringResource(R.string.tomorrow)
                         } else {
-                            dateFormat.format(date)
+                            dateFormat.format(date).split(", ").joinToString(", ") { it -> it.replaceFirstChar { it.uppercase() } }
                         },
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = dailyInfo.weatherDescription,
+                        text = stringResource(dailyInfo.weatherDescription),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
                     )
@@ -109,7 +111,7 @@ fun DailyForecastCard(
 
                 AsyncImage(
                     model = "https://github.com/metno/weathericons/blob/main/weather/png/${dailyInfo.symbolCode}.png?raw=true",
-                    contentDescription = dailyInfo.weatherDescription,
+                    contentDescription = stringResource(dailyInfo.weatherDescription),
                     modifier = Modifier.size(56.dp),
                     contentScale = ContentScale.Fit
                 )

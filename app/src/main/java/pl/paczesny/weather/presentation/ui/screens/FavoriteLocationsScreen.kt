@@ -1,6 +1,6 @@
 package pl.paczesny.weather.presentation.ui.screens
 
-import androidx.compose.foundation.border
+import pl.paczesny.weather.R
 import coil.compose.AsyncImage
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,7 +56,7 @@ fun FavoriteLocationsScreen(
                 item {
                     FilterChip(
                         onClick = { selectedCategory = null },
-                        label = { Text("All") },
+                        label = { Text(stringResource(R.string.category_all)) },
                         selected = selectedCategory == null
                     )
                 }
@@ -69,7 +70,7 @@ fun FavoriteLocationsScreen(
                 items(availableCategories) { category ->
                     FilterChip(
                         onClick = { selectedCategory = category },
-                        label = { Text(category.displayName) },
+                        label = { Text(stringResource(category.displayNameRes)) },
                         selected = selectedCategory == category
                     )
                 }
@@ -86,7 +87,7 @@ fun FavoriteLocationsScreen(
                     text = if (state.favoriteLocations.isEmpty()) {
                         "No favorite locations added yet"
                     } else {
-                        "No locations found for ${selectedCategory?.displayName ?: "this category"}"
+                        "No locations found for ${selectedCategory?.let { stringResource(it.displayNameRes) }}"
                     },
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -186,7 +187,7 @@ private fun FavoriteLocationCard(
                         textAlign = TextAlign.End
                     )
                     Text(
-                        text = favoriteLocation.weatherForecast.weatherDescription,
+                        text = stringResource(favoriteLocation.weatherForecast.weatherDescription),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.End,

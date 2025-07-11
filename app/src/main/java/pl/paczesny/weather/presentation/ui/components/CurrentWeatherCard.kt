@@ -1,5 +1,6 @@
 package pl.paczesny.weather.presentation.ui.components
 
+import pl.paczesny.weather.R
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.*
@@ -8,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -56,13 +58,13 @@ fun CurrentWeatherCard(
                 verticalArrangement = Arrangement.spacedBy(12.dp) // Small gap between description and feels like
             ) {
                 Text(
-                    text = weatherInfo.weatherDescription,
+                    text = stringResource(weatherInfo.weatherDescription),
                     style = MaterialTheme.typography.titleLarge.copy(fontSize = 28.sp), // This matches h6 variant
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
 
                 Text(
-                    text = "Feels like ${weatherInfo.feelsLikeTemperature.roundToInt()}°",
+                    text = "${stringResource(R.string.feels_like)} ${weatherInfo.feelsLikeTemperature.roundToInt()}°",
                     style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Light), // Changed from bodyMedium to bodyLarge to match body1
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                 )

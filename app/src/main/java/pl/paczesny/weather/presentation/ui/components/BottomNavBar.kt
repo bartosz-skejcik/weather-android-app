@@ -19,6 +19,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import pl.paczesny.weather.R
 
 data class BottomNavItem(
     val title: String,
@@ -36,20 +38,20 @@ fun BottomNavBar(
 ) {
     val list = listOf(
         BottomNavItem(
-            title = "Home",
+            title = stringResource(R.string.home),
             selectedIcon = Icons.Filled.Home,
             unselectedIcon = Icons.Outlined.Home,
         ),
         BottomNavItem(
-            title = "Favorites",
+            title = stringResource(R.string.favorites),
             selectedIcon = Icons.Filled.Favorite,
             unselectedIcon = Icons.Outlined.FavoriteBorder,
         ),
-//        BottomNavItem(
-//            title = "Settings",
-//            selectedIcon = Icons.Filled.Settings,
-//            unselectedIcon = Icons.Outlined.Settings,
-//        )
+        BottomNavItem(
+            title = stringResource(R.string.settings),
+            selectedIcon = Icons.Filled.Settings,
+            unselectedIcon = Icons.Outlined.Settings,
+        )
     )
 
     NavigationBar {

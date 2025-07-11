@@ -1,7 +1,6 @@
 package pl.paczesny.weather.presentation.ui.screens
 
-import android.os.Build
-import androidx.annotation.RequiresApi
+import pl.paczesny.weather.R
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -12,6 +11,7 @@ import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import pl.paczesny.weather.domain.location.FavoriteCategory
@@ -104,7 +104,7 @@ fun WeatherScreen(
                         if (state.weatherInfo.todayHourlyForecast.isNotEmpty()) {
                             item {
                                 Text(
-                                    text = "Hourly forecast",
+                                    text = stringResource(R.string.hourly_forecast),
                                     style = MaterialTheme.typography.titleMedium
                                 )
                             }
@@ -126,7 +126,7 @@ fun WeatherScreen(
                         if (state.weatherInfo.dailyForecast.isNotEmpty()) {
                             item {
                                 Text(
-                                    text = "7-Day forecast",
+                                    text = stringResource(R.string.seven_day_forecast),
                                     style = MaterialTheme.typography.titleMedium,
                                 )
                             }

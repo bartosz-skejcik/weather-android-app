@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
 import pl.paczesny.weather.data.mapper.toLocation
 import pl.paczesny.weather.presentation.WeatherViewModel
 import pl.paczesny.weather.presentation.ui.screens.FavoriteLocationsScreen
+import pl.paczesny.weather.presentation.ui.screens.SettingsScreen
 import pl.paczesny.weather.presentation.ui.screens.WeatherScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -130,7 +131,9 @@ fun RootLayout(
                     viewModel.loadWeatherForLocation(locationId)
                 }
             )
-//                2 -> SetingsScreen(Modifier.padding(contentPadding))
+            2 -> SettingsScreen(
+                onNavigateBack = { selectedItemIndex = 0 }
+            )
             else -> Text("Not implemented yet")
         }
     }

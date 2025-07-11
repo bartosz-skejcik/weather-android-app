@@ -2,6 +2,7 @@ package pl.paczesny.weather.data.mapper
 
 import android.os.Build
 import androidx.annotation.RequiresApi
+import pl.paczesny.weather.R
 import pl.paczesny.weather.data.dto.celestialeventssignleday.CelestialEventsSingleDayData
 import pl.paczesny.weather.data.dto.currenthour.CurrentHourForecastData
 import pl.paczesny.weather.data.dto.currenthour.SymbolCode
@@ -134,7 +135,7 @@ fun ShortInterval.toHourlyForecastWeatherInfo(): HourlyForecastWeatherInfo? {
             dateTime = dateTime,
             temperature = temperature.value,
             feelsLikeTemperature = feelsLike.value,
-            weatherDescription = symbolCode.toReadableDescription().next1Hour,
+            weatherDescription = SymbolCodeToReadableDescription(symbolCode.next1Hour),
             symbolCode = symbolCode.next1Hour, // Store raw symbol code
             windSpeed = wind.speed,
             windDirection = wind.direction.toDouble(), // Convert Int to Double
@@ -191,76 +192,53 @@ fun createWeatherInfo(
     )
 }
 
-fun SymbolCode.toReadableDescription(): String {
+fun SymbolCode.toReadableDescription(): Int {
     return SymbolCodeToReadableDescription(next1Hour)
 }
 
-fun pl.paczesny.weather.data.dto.forecast.SymbolCode.toReadableDescription(): pl.paczesny.weather.data.dto.forecast.SymbolCode {
-    val descriptions = listOf(
-        next1Hour,
-        next6Hours,
-        next12Hours
-    ).map { symbol ->
-        SymbolCodeToReadableDescription(symbol)
-    }
-
-    return pl.paczesny.weather.data.dto.forecast.SymbolCode(
-        next1Hour = descriptions[0],
-        next6Hours = descriptions[1],
-        next12Hours = descriptions[2]
-    )
-}
-
-fun SymbolCodeToReadableDescription(symbolCode: String): String {
+fun SymbolCodeToReadableDescription(symbolCode: String): Int {
     return when (symbolCode) {
-        "clearsky_day", "clearsky_night", "clearsky_polartwilight" -> "Clear sky"
-        "fair_day", "fair_night", "fair_polartwilight" -> "Fair weather"
-        "partlycloudy_day", "partlycloudy_night", "partlycloudy_polartwilight" -> "Partly cloudy"
-        "cloudy" -> "Cloudy"
-        "fog" -> "Fog"
-
-        "lightrain" -> "Light rain"
-        "heavyrain" -> "Heavy rain"
-        "rain" -> "Rain"
-        "lightrainandthunder" -> "Light rain and thunder"
-        "rainandthunder" -> "Rain and thunder"
-        "heavyrainandthunder" -> "Heavy rain and thunder"
-
-        "lightrainshowers_day", "lightrainshowers_night", "lightrainshowers_polartwilight" -> "Light rain showers"
-        "heavyrainshowers_day", "heavyrainshowers_night", "heavyrainshowers_polartwilight" -> "Heavy rain showers"
-        "rainshowers_day", "rainshowers_night", "rainshowers_polartwilight" -> "Rain showers"
-        "rainshowersandthunder_day", "rainshowersandthunder_night", "rainshowersandthunder_polartwilight" -> "Rain showers and thunder"
-        "heavyrainshowersandthunder_day", "heavyrainshowersandthunder_night", "heavyrainshowersandthunder_polartwilight" -> "Heavy rain showers and thunder"
-        "lightrainshowersandthunder_day", "lightrainshowersandthunder_night", "lightrainshowersandthunder_polartwilight" -> "Light rain showers and thunder"
-
-        "lightsnow" -> "Light snow"
-        "snow" -> "Snow"
-        "heavysnow" -> "Heavy snow"
-        "lightsnowandthunder" -> "Light snow and thunder"
-        "snowandthunder" -> "Snow and thunder"
-        "heavysnowandthunder" -> "Heavy snow and thunder"
-
-        "lightsnowshowers_day", "lightsnowshowers_night", "lightsnowshowers_polartwilight" -> "Light snow showers"
-        "snowshowers_day", "snowshowers_night", "snowshowers_polartwilight" -> "Snow showers"
-        "heavysnowshowers_day", "heavysnowshowers_night", "heavysnowshowers_polartwilight" -> "Heavy snow showers"
-        "snowshowersandthunder_day", "snowshowersandthunder_night", "snowshowersandthunder_polartwilight" -> "Snow showers and thunder"
-        "lightssnowshowersandthunder_day", "lightssnowshowersandthunder_night", "lightssnowshowersandthunder_polartwilight" -> "Light snow showers and thunder"
-        "heavysnowshowersandthunder_day", "heavysnowshowersandthunder_night", "heavysnowshowersandthunder_polartwilight" -> "Heavy snow showers and thunder"
-
-        "lightsleet" -> "Light sleet"
-        "sleet" -> "Sleet"
-        "heavysleet" -> "Heavy sleet"
-        "lightsleetandthunder" -> "Light sleet and thunder"
-        "sleetandthunder" -> "Sleet and thunder"
-        "heavysleetandthunder" -> "Heavy sleet and thunder"
-
-        "lightsleetshowers_day", "lightsleetshowers_night", "lightsleetshowers_polartwilight" -> "Light sleet showers"
-        "sleetshowers_day", "sleetshowers_night", "sleetshowers_polartwilight" -> "Sleet showers"
-        "heavysleetshowers_day", "heavysleetshowers_night", "heavysleetshowers_polartwilight" -> "Heavy sleet showers"
-        "sleetshowersandthunder_day", "sleetshowersandthunder_night", "sleetshowersandthunder_polartwilight" -> "Sleet showers and thunder"
-        "lightssleetshowersandthunder_day", "lightssleetshowersandthunder_night", "lightssleetshowersandthunder_polartwilight" -> "Light sleet showers and thunder"
-        "heavysleetshowersandthunder_day", "heavysleetshowersandthunder_night", "heavysleetshowersandthunder_polartwilight" -> "Heavy sleet showers and thunder"
-
-        else -> symbolCode.split("_").joinToString(" ") { it.replaceFirstChar { char -> char.uppercaseChar() } }
+        "clearsky_day", "clearsky_night", "clearsky_polartwilight" -> R.string.weather_clear_sky
+        "fair_day", "fair_night", "fair_polartwilight" -> R.string.weather_fair_weather
+        "partlycloudy_day", "partlycloudy_night", "partlycloudy_polartwilight" -> R.string.weather_partly_cloudy
+        "cloudy" -> R.string.weather_cloudy
+        "fog" -> R.string.weather_fog
+        "lightrain" -> R.string.weather_light_rain
+        "heavyrain" -> R.string.weather_heavy_rain
+        "rain" -> R.string.weather_rain
+        "lightrainandthunder" -> R.string.weather_light_rain_and_thunder
+        "rainandthunder" -> R.string.weather_rain_and_thunder
+        "heavyrainandthunder" -> R.string.weather_heavy_rain_and_thunder
+        "lightrainshowers_day", "lightrainshowers_night", "lightrainshowers_polartwilight" -> R.string.weather_light_rain_showers
+        "heavyrainshowers_day", "heavyrainshowers_night", "heavyrainshowers_polartwilight" -> R.string.weather_heavy_rain_showers
+        "rainshowers_day", "rainshowers_night", "rainshowers_polartwilight" -> R.string.weather_rain_showers
+        "rainshowersandthunder_day", "rainshowersandthunder_night", "rainshowersandthunder_polartwilight" -> R.string.weather_rain_showers_and_thunder
+        "heavyrainshowersandthunder_day", "heavyrainshowersandthunder_night", "heavyrainshowersandthunder_polartwilight" -> R.string.weather_heavy_rain_showers_and_thunder
+        "lightrainshowersandthunder_day", "lightrainshowersandthunder_night", "lightrainshowersandthunder_polartwilight" -> R.string.weather_light_rain_showers_and_thunder
+        "lightsnow" -> R.string.weather_light_snow
+        "snow" -> R.string.weather_snow
+        "heavysnow" -> R.string.weather_heavy_snow
+        "lightsnowandthunder" -> R.string.weather_light_snow_and_thunder
+        "snowandthunder" -> R.string.weather_snow_and_thunder
+        "heavysnowandthunder" -> R.string.weather_heavy_snow_and_thunder
+        "lightsnowshowers_day", "lightsnowshowers_night", "lightsnowshowers_polartwilight" -> R.string.weather_light_snow_showers
+        "snowshowers_day", "snowshowers_night", "snowshowers_polartwilight" -> R.string.weather_snow_showers
+        "heavysnowshowers_day", "heavysnowshowers_night", "heavysnowshowers_polartwilight" -> R.string.weather_heavy_snow_showers
+        "snowshowersandthunder_day", "snowshowersandthunder_night", "snowshowersandthunder_polartwilight" -> R.string.weather_snow_showers_and_thunder
+        "lightssnowshowersandthunder_day", "lightssnowshowersandthunder_night", "lightssnowshowersandthunder_polartwilight" -> R.string.weather_light_snow_showers_and_thunder
+        "heavysnowshowersandthunder_day", "heavysnowshowersandthunder_night", "heavysnowshowersandthunder_polartwilight" -> R.string.weather_heavy_snow_showers_and_thunder
+        "lightsleet" -> R.string.weather_light_sleet
+        "sleet" -> R.string.weather_sleet
+        "heavysleet" -> R.string.weather_heavy_sleet
+        "lightsleetandthunder" -> R.string.weather_light_sleet_and_thunder
+        "sleetandthunder" -> R.string.weather_sleet_and_thunder
+        "heavysleetandthunder" -> R.string.weather_heavy_sleet_and_thunder
+        "lightsleetshowers_day", "lightsleetshowers_night", "lightsleetshowers_polartwilight" -> R.string.weather_light_sleet_showers
+        "sleetshowers_day", "sleetshowers_night", "sleetshowers_polartwilight" -> R.string.weather_sleet_showers
+        "heavysleetshowers_day", "heavysleetshowers_night", "heavysleetshowers_polartwilight" -> R.string.weather_heavy_sleet_showers
+        "sleetshowersandthunder_day", "sleetshowersandthunder_night", "sleetshowersandthunder_polartwilight" -> R.string.weather_sleet_showers_and_thunder
+        "lightssleetshowersandthunder_day", "lightssleetshowersandthunder_night", "lightssleetshowersandthunder_polartwilight" -> R.string.weather_light_sleet_showers_and_thunder
+        "heavysleetshowersandthunder_day", "heavysleetshowersandthunder_night", "heavysleetshowersandthunder_polartwilight" -> R.string.weather_heavy_sleet_showers_and_thunder
+        else -> R.string.weather_clear_sky
     }
 }

@@ -1,8 +1,10 @@
 package pl.paczesny.weather.domain.location
 
-enum class FavoriteCategory(val displayName: String) {
-    DEFAULT("Favorite"),
-    HOME("Home"),
-    FAMILY("Family"),
-    VACATION("Vacation Spots")
+import pl.paczesny.weather.R
+
+enum class FavoriteCategory(val displayNameRes: Int) {
+    DEFAULT(R.string.category_favorite),
+    HOME(R.string.category_home),
+    FAMILY(R.string.category_family),
+    VACATION(R.string.category_vacation_spots)
 }

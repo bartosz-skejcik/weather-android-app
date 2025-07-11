@@ -28,8 +28,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
+import pl.paczesny.weather.R
 import pl.paczesny.weather.domain.location.Location
 import pl.paczesny.weather.domain.location.LocationSuggestion
 import pl.paczesny.weather.presentation.WeatherState
@@ -74,8 +76,8 @@ fun TopBar(
             title = {
                 when (currentScreenIndex) {
                     0 -> Text(state.location?.let { "${it.name}, ${it.country}" } ?: "Weather")
-                    1 -> Text("Favorites")
-                    else -> Text("Settings")
+                    1 -> Text(stringResource(R.string.favorites))
+                    else -> Text(stringResource(R.string.settings))
                 }
             },
             scrollBehavior = ScrollBehavior,

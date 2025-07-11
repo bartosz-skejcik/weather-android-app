@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pogoda</string>
+    <string name="home">Strona główna</string>
+    <string name="favorites">Ulubione</string>
+    <string name="settings">Ustawienia</string>
+    <string name="wind_speed">Prędkość wiatru</string>
+    <string name="wind_direction">Kierunek wiatru</string>
+    <string name="feels_like">Odczuwalna</string>
+    <string name="precipitation">Opady</string>
+    <string name="sunrise">Wschód</string>
+    <string name="sunset">Zachód</string>
+    <string name="hourly_forecast">Prognoza godzinowa</string>
+    <string name="seven_day_forecast">Prognoza 7-dniowa</string>
+    <string name="category_all">Wszystkie</string>
+    <string name="category_favorite">Ulubione</string>
+    <string name="category_home">Dom</string>
+    <string name="category_family">Rodzina</string>
+    <string name="category_vacation_spots">Wakacyjne miejscówki</string>
+    <string name="today">Dzisiaj</string>
+    <string name="tomorrow">Jutro</string>
+    <string name="now">Teraz</string>
+
+    <string name="weather_clear_sky">Bezchmurne niebo</string>
+    <string name="weather_fair_weather">Ładna pogoda</string>
+    <string name="weather_partly_cloudy">Częściowe zachmurzenie</string>
+    <string name="weather_cloudy">Pochmurno</string>
+    <string name="weather_fog">Mgła</string>
+
+    <string name="weather_light_rain">Lekki deszcz</string>
+    <string name="weather_heavy_rain">Ulewa</string>
+    <string name="weather_rain">Deszcz</string>
+    <string name="weather_light_rain_and_thunder">Lekki deszcz z burzą</string>
+    <string name="weather_rain_and_thunder">Deszcz z burzą</string>
+    <string name="weather_heavy_rain_and_thunder">Ulewa z burzą</string>
+
+    <string name="weather_light_rain_showers">Lekkie przelotne opady</string>
+    <string name="weather_heavy_rain_showers">Silne przelotne opady</string>
+    <string name="weather_rain_showers">Przelotne opady</string>
+    <string name="weather_rain_showers_and_thunder">Przelotne opady z burzą</string>
+    <string name="weather_heavy_rain_showers_and_thunder">Silne przelotne opady z burzą</string>
+    <string name="weather_light_rain_showers_and_thunder">Lekkie przelotne opady z burzą</string>
+
+    <string name="weather_light_snow">Lekki śnieg</string>
+    <string name="weather_snow">Śnieg</string>
+    <string name="weather_heavy_snow">Obfity śnieg</string>
+    <string name="weather_light_snow_and_thunder">Lekki śnieg z burzą</string>
+    <string name="weather_snow_and_thunder">Śnieg z burzą</string>
+    <string name="weather_heavy_snow_and_thunder">Obfity śnieg z burzą</string>
+
+    <string name="weather_light_snow_showers">Lekkie śnieżyce</string>
+    <string name="weather_snow_showers">Śnieżyce</string>
+    <string name="weather_heavy_snow_showers">Silne śnieżyce</string>
+    <string name="weather_snow_showers_and_thunder">Śnieżyce z burzą</string>
+    <string name="weather_light_snow_showers_and_thunder">Lekkie śnieżyce z burzą</string>
+    <string name="weather_heavy_snow_showers_and_thunder">Silne śnieżyce z burzą</string>
+
+    <string name="weather_light_sleet">Lekki deszcz ze śniegiem</string>
+    <string name="weather_sleet">Deszcz ze śniegiem</string>
+    <string name="weather_heavy_sleet">Silny deszcz ze śniegiem</string>
+    <string name="weather_light_sleet_and_thunder">Lekki deszcz ze śniegiem i burzą</string>
+    <string name="weather_sleet_and_thunder">Deszcz ze śniegiem i burzą</string>
+    <string name="weather_heavy_sleet_and_thunder">Silny deszcz ze śniegiem i burzą</string>
+
+    <string name="weather_light_sleet_showers">Lekkie opady deszczu ze śniegiem</string>
+    <string name="weather_sleet_showers">Opady deszczu ze śniegiem</string>
+    <string name="weather_heavy_sleet_showers">Silne opady deszczu ze śniegiem</string>
+    <string name="weather_sleet_showers_and_thunder">Opady deszczu ze śniegiem i burzą</string>
+    <string name="weather_light_sleet_showers_and_thunder">Lekkie opady deszczu ze śniegiem i burzą</string>
+    <string name="weather_heavy_sleet_showers_and_thunder">Silne opady deszczu ze śniegiem i burzą</string>
+    <string name="table_time">Godzina</string>
+    <string name="table_weather">Pogoda</string>
+    <string name="table_temp">Temp.</string>
+    <string name="table_rain">Deszcz</string>
+    <string name="table_wind">Wiatr</string>
+
+</resources>
